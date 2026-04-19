@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gustavo Almeida | High Performance Personal Trainer</title>
+    
+    <!-- Favicon Forçado (Isso substitui o "capacete" na aba do navegador) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. CORE VARIABLES & SETUP
+           ========================================================================== */
+        :root {
+            --bg-color: #030303;
+            --surface-color: #0a0a0a;
+            --surface-light: #141414;
+            --accent-color: #00ff88;
+            --accent-glow: rgba(0, 255, 136, 0.4);
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --font-display: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+        /* Typography Base */
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); text-transform: uppercase; }
+        p { line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Utils */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* ==========================================================================
+           2. COMPONENTS
+           ========================================================================== */
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: var(--transition-smooth);
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .btn-primary:hover::before { left: 100%; transition: left 0.6s ease; }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(0, 255, 136, 0.05);
+            transform: translateY(-3px);
+        }
+
+        /* ==========================================================================
+           3. LAYOUT SECTIONS
+           ========================================================================== */
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 0;
+            z-index: 100;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            background: rgba(3, 3, 3, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 102; /* Mantém logo acima do menu mobile */
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, #030303 100%), linear-gradient(0deg, #030303 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50px;
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .typing-container {
+            display: inline-block;
+            min-height: 1.2em;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1em;
+            background-color: var(--accent-color);
+            margin-left: 5px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .hero-cta { 
+            display: flex; 
+            gap: 20px; 
+            flex-wrap: wrap; /* Evita quebra na horizontal em telas pequenas */
+        }
+
+        /* Stats Floating */
+        .floating-stats {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(100px);
+            opacity: 0;
+            animation: slideInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes slideInRight {
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .stat-icon {
+            width: 50px; height: 50px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .stat-info h4 { font-size: 1.5rem; font-weight: 800; color: #fff; }
+        .stat-info p { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Section Global */
+        section { padding: 120px 0; position: relative; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-subtitle { color: var(--accent-color); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 15px; display: block; }
+        .section-title { font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 800; }
+
+        /* About Section */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-image { position: relative; border-radius: 24px; overflow: hidden; width: 100%; max-width: 500px; margin: 0 auto; }
+        .about-image img { width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 4/5; filter: grayscale(20%) contrast(1.1); transition: filter 0.5s ease; }
+        .about-image:hover img { filter: grayscale(0%) contrast(1.1); }
+        .about-glow { position: absolute; top: -5%; left: -5%; width: 110%; height: 110%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); z-index: -1; opacity: 0.5; }
+        
+        .about-content h3 { font-size: clamp(2rem, 3vw, 2.5rem); margin-bottom: 20px; }
+        .about-content p { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 30px; font-weight: 300; }
+        
+        .credentials { display: flex; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+        .cred-item { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 500; font-size: 0.9rem; }
+        .cred-item i { color: var(--accent-color); flex-shrink: 0; }
+
+        /* Services Section */
+        #services { background: var(--surface-color); position: relative; }
+        /* Uso de min() para evitar overflow em telas < 350px */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 30px; perspective: 1000px; }
+        
+        .service-card {
+            padding: 50px 40px;
+            transition: transform 0.1s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); opacity: 0; transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover::before { opacity: 1; }
+        
+        .service-icon { font-size: 3rem; color: var(--text-secondary); margin-bottom: 30px; transition: color 0.3s ease; transform: translateZ(30px); }
+        .service-card:hover .service-icon { color: var(--accent-color); text-shadow: 0 0 20px var(--accent-glow); }
+        
+        .service-title { font-size: 1.5rem; margin-bottom: 15px; transform: translateZ(20px); }
+        .service-desc { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 30px; transform: translateZ(10px); }
+        
+        .service-link { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-color); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; transform: translateZ(20px); }
+        .service-link i { transition: transform 0.3s ease; }
+        .service-card:hover .service-link i { transform: translateX(5px); }
+
+        /* Results / Carousel Section */
+        #results { overflow: hidden; padding-bottom: 120px; }
+        
+        .carousel-container {
+            display: flex;
+            gap: 30px;
+            padding: 20px 5%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+            cursor: grab;
+        }
+        
+        .carousel-container::-webkit-scrollbar { display: none; }
+        .carousel-container:active { cursor: grabbing; }
+
+        .gallery-item {
+            flex: 0 0 calc(33.333% - 20px);
+            scroll-snap-align: center;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%);
+            opacity: 0.8; transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item:hover::after { opacity: 1; }
+
+        .gallery-info {
+            position: absolute; bottom: 30px; left: 30px; right: 30px;
+            z-index: 2; transform: translateY(20px); opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover .gallery-info { transform: translateY(0); opacity: 1; }
+        
+        .gallery-tag {
+            display: inline-block; padding: 5px 12px; background: var(--accent-color); color: #000;
+            font-size: 0.7rem; font-weight: 700; border-radius: 4px; margin-bottom: 10px; text-transform: uppercase;
+        }
+        .gallery-info h4 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin-bottom: 5px; }
+        .gallery-info p { color: #ccc; font-size: 0.9rem; }
+
+        /* Lightbox / Modal */
+        #lightbox {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+            z-index: 9999; display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+        }
+
+        #lightbox.active { opacity: 1; pointer-events: all; }
+
+        .lightbox-content {
+            position: relative; max-width: 90vw; max-height: 90vh;
+            transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #lightbox.active .lightbox-content { transform: scale(1); }
+
+        .lightbox-img {
+            max-width: 100%; max-height: 90vh; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute; top: -40px; right: -40px; color: #fff; font-size: 2rem;
+            cursor: pointer; transition: color 0.3s ease;
+            z-index: 10000;
+        }
+        
+        .lightbox-close:hover { color: var(--accent-color); text-shadow: 0 0 10px var(--accent-glow); }
+
+        /* Scheduling / Contact Section */
+        #schedule { background: var(--surface-light); position: relative; }
+        .schedule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        
+        .contact-info { padding-right: 0; }
+        .info-item { display: flex; gap: 20px; margin-bottom: 30px; align-items: center; }
+        .info-icon { width: 60px; height: 60px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--accent-color); flex-shrink: 0; }
+        .info-text h5 { font-size: 1.1rem; margin-bottom: 5px; }
+        .info-text p { color: var(--text-secondary); word-break: break-word; }
+
+        .cta-container { 
+            padding: 60px 40px; 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .cta-whatsapp-icon {
+            font-size: clamp(3.5rem, 5vw, 4.5rem);
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px var(--accent-glow);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 20px var(--accent-glow); transform: scale(1); }
+            100% { text-shadow: 0 0 50px rgba(0, 255, 136, 0.9); transform: scale(1.08); }
+        }
+
+        /* Footer */
+        footer { background: #000; padding: 80px 0 30px; border-top: 1px solid var(--glass-border); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-desc { color: var(--text-secondary); margin-top: 20px; max-width: 400px; line-height: 1.6; }
+        .footer-links h4 { margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: var(--text-secondary); transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent-color); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
+        .social-links a { width: 45px; height: 45px; border-radius: 50%; background: var(--glass-bg); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: var(--transition-smooth); }
+        .social-links a:hover { background: var(--accent-color); color: #000; box-shadow: 0 0 15px var(--accent-glow); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid var(--glass-border); color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Agency Credit */
+        .agency-credit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+        
+        .agency-logo {
+            height: 24px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .agency-name {
+            font-weight: 900;
+            background: linear-gradient(90deg, #a855f7, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           4. ANIMATIONS & RESPONSIVE REFINEMENTS
+           ========================================================================== */
+        
+        /* Scroll Animations Utility */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Tablet & Small Desktop */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 4rem; }
+            .about-grid, .schedule-grid { grid-template-columns: 1fr; gap: 50px; }
+            .floating-stats { display: none; }
+            .gallery-item { flex: 0 0 calc(50% - 15px); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            section { padding: 80px 0; }
+            .section-header { margin-bottom: 50px; }
+            
+            header nav { flex-direction: column; background: var(--bg-color); position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; justify-content: center; transition: 0.4s ease; }
+            header nav.active { right: 0; }
+            .nav-links { flex-direction: column; text-align: center; gap: 30px; }
+            .nav-links a { font-size: 1.5rem; }
+            
+            .mobile-toggle { display: block; z-index: 101; font-size: 1.5rem; cursor: pointer; position: absolute; right: 5%; top: 25px; }
+            
+            .hero-title { font-size: 3rem; }
+            .hero-cta { flex-direction: column; width: 100%; }
+            .hero-cta .btn { width: 100%; }
+            
+            .gallery-item { flex: 0 0 85%; } /* Mostra um pedaço do próximo card no mobile */
+            .gallery-info { opacity: 1; transform: translateY(0); } /* Sempre visível no mobile */
+            .gallery-item::after { opacity: 1; }
+            
+            .service-card { padding: 40px 25px; }
+            
+            .cta-container { padding: 40px 20px; }
+            .cta-container h3 { font-size: 1.6rem !important; }
+            .cta-container .btn { padding: 16px 20px !important; font-size: 1rem !important; }
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .footer-desc { margin: 20px auto; }
+            .social-links { justify-content: center; }
+            
+            .lightbox-close { top: -50px; right: 0; font-size: 2.5rem; }
+        }
+
+        /* Very Small Screens (e.g. iPhone SE) */
+        @media (max-width: 380px) {
+            .hero-title { font-size: 2.5rem; }
+            .section-title { font-size: 1.8rem; }
+            .about-content h3 { font-size: 1.8rem; }
+            .btn { font-size: 0.85rem; padding: 14px 20px; }
+            .gallery-item { flex: 0 0 92%; }
+        }
+
+        .mobile-toggle { display: none; }
+        @media (max-width: 768px) { .mobile-toggle { display: block; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                GUSTAVO<span class="text-accent">.</span>FIT
+            </div>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#about">O Personal</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#results">Resultados</a></li>
+                </ul>
+                <a href="#schedule" class="btn btn-primary" style="margin-left: 20px;">Agendar Avaliação</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge"><i class="fas fa-bolt"></i> Vagas Limitadas</div>
+                <h1 class="hero-title">
+                    <span class="text-gradient">Construa sua melhor</span><br>
+                    <span class="typing-container">
+                        <span id="typed-text" class="text-accent"></span><span class="cursor"></span>
+                    </span>
+                </h1>
+                <p class="hero-subtitle">Metodologia exclusiva de treinamento focado em hipertrofia e definição. Sem atalhos, apenas ciência, disciplina e resultados brutais.</p>
+                <div class="hero-cta">
+                    <a href="#schedule" class="btn btn-primary">Começar Transformação <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+                    <a href="#results" class="btn btn-outline">Ver Provas Sociais</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Stats (Desktop only) -->
+        <div class="floating-stats">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h4>+500</h4>
+                    <p>Alunos Transformados</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-award"></i></div>
+                <div class="stat-info">
+                    <h4>8 Anos</h4>
+                    <p>Experiência Prática</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                <div class="stat-info">
+                    <h4>100%</h4>
+                    <p>Foco em Resultado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid reveal">
+                <div class="about-image">
+                    <div class="about-glow"></div>
+                    <!-- Source placeholder from unsplash focused on fitness/bodybuilding -->
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=2070&auto=format&fit=crop" alt="Gustavo Almeida Personal Trainer">
+                </div>
+                <div class="about-content">
+                    <span class="section-subtitle">A Mente por trás do Método</span>
+                    <h3 class="section-title">Engenharia do <span class="text-accent">Corpo Humano</span></h3>
+                    <p>Não acredito em treinos genéricos ou dietas de gaveta. Meu trabalho é arquitetar o seu físico através de biomecânica aplicada e periodização milimétrica.</p>
+                    <p>Com formação em Educação Física e especialização em Fisiologia do Exercício, desenvolvi um método que extrai o máximo da sua genética, respeitando seus limites articulares, mas destruindo suas crenças limitantes.</p>
+                    
+                    <div class="credentials">
+                        <div class="cred-item"><i class="fas fa-check-circle"></i> Especialista em Hipertrofia</div>
+                        <div class="cred-item"><i class="fas fa-check-circle"></i> Nutrição Esportiva (Pós)</div>
+                        <div class="cred-item"><i class="fas fa-check-circle"></i> CREF: 012345-G/SP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Atendimento Premium</span>
+                <h2 class="section-title">Arsenal de <span class="text-accent">Evolução</span></h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card glass-panel tilt-card reveal">
+                    <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+                    <h3 class="service-title">Consultoria Online</h3>
+                    <p class="service-desc">Planejamento de treino individualizado entregue via app. Análise biomecânica por vídeo e ajustes semanais baseados em feedback e progressão de carga.</p>
+                    <a href="#schedule" class="service-link">Aplicar para vaga <i class="fas fa-chevron-right"></i></a>
+                </div>
+                
+                <div class="service-card glass-panel tilt-card reveal" style="transition-delay: 0.1s;">
+                    <div class="service-icon"><i class="fas fa-user-ninja"></i></div>
+                    <h3 class="service-title">Personal Presencial</h3>
+                    <p class="service-desc">Acompanhamento 1 a 1 em estúdio ou academia parceira. Correção postural em tempo real, extração de falha muscular e intensidade máxima garantida.</p>
+                    <a href="#schedule" class="service-link">Consultar Agenda <i class="fas fa-chevron-right"></i></a>
+                </div>
+                
+                <div class="service-card glass-panel tilt-card reveal" style="transition-delay: 0.2s;">
+                    <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="service-title">Mentoria 360º</h3>
+                    <p class="service-desc">O pacote completo. Treino, alinhamento com nutricionista parceiro, monitoramento de sono, stress e recuperação. Para quem busca performance elite.</p>
+                    <a href="#schedule" class="service-link">Análise de Perfil <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results / Gallery Carousel Section -->
+    <section id="results">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">A Prova Final</span>
+                <h2 class="section-title">Resultados que <span class="text-accent">Falam</span></h2>
+            </div>
+        </div>
+
+        <div class="carousel-container" id="gallery-carousel">
+            <!-- Item 1 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTk5fHxhY2FkZW1pYXxlbnwwfHwwfHx8MA%3D%3D" alt="Treino Intensivo">
+                <div class="gallery-info">
+                    <span class="gallery-tag">Performance</span>
+                    <h4>Execução Perfeita</h4>
+                    <p>Foco na contração e biomecânica avançada.</p>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1532384816664-01b8b7238c8d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTAwfHxhY2FkZW1pYXxlbnwwfHwwfHx8MA%3D%3D" alt="Transformação Aluno 1">
+                <div class="gallery-info">
+                    <span class="gallery-tag">Evolução</span>
+                    <h4>Marcos - 12 Semanas</h4>
+                    <p>Redução de 12% de BF com ganho de massa magra.</p>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=2070&auto=format&fit=crop" alt="Lifestyle Fitness">
+                <div class="gallery-info">
+                    <span class="gallery-tag">Lifestyle</span>
+                    <h4>Disciplina Diária</h4>
+                    <p>O corpo constrói na academia, lapida na cozinha.</p>
+                </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTExfHxhY2FkZW1pYXxlbnwwfHwwfHx8MA%3D%3D" alt="Transformação Aluna 2">
+                <div class="gallery-info">
+                    <span class="gallery-tag">Evolução</span>
+                    <h4>Camila - 6 Meses</h4>
+                    <p>Construção de glúteos e definição abdominal.</p>
+                </div>
+            </div>
+            <!-- Item 5 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1605490855119-94921710a47f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTIzfHxhY2FkZW1pYXxlbnwwfHwwfHx8MA%3D%3D" alt="Treino Força">
+                <div class="gallery-info">
+                    <span class="gallery-tag">Força Base</span>
+                    <h4>Levantamento Terra</h4>
+                    <p>Construindo uma estrutura inabalável.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule / Contact Section -->
+    <section id="schedule">
+        <div class="container">
+            <div class="schedule-grid reveal">
+                <div class="contact-info">
+                    <span class="section-subtitle">Dê o primeiro passo</span>
+                    <h2 class="section-title">Pronto para <br><span class="text-accent">Subir de Nível?</span></h2>
+                    <p style="margin: 30px 0; color: var(--text-secondary); font-size: 1.1rem;">O primeiro passo para a sua evolução começa aqui. Entre em contato direto pelo WhatsApp para um atendimento rápido, exclusivo e sem burocracia.</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="info-text">
+                            <h5>Suporte Direto</h5>
+                            <p>+55 (11) 99999-9999</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h5>Email Profissional</h5>
+                            <p>contato@gustavoalmeida.fit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-container glass-panel">
+                    <i class="fab fa-whatsapp cta-whatsapp-icon"></i>
+                    <h3 style="font-size: 2rem; margin-bottom: 15px; font-family: var(--font-display);">Atendimento <span class="text-accent">Vip</span></h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 40px; font-size: 1.1rem; max-width: 400px;">
+                        Esqueça formulários longos. Clique no botão abaixo para falarmos diretamente no WhatsApp e traçarmos seu plano de ação.
+                    </p>
+                    <!-- Altere o número de telefone no link href abaixo (coloque apenas números, com DDI e DDD) -->
+                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Gustavo!%20Gostaria%20de%20saber%20mais%20sobre%20sua%20consultoria%20e%20treinos." target="_blank" class="btn btn-primary" style="font-size: 1.1rem; padding: 20px 40px; width: 100%; max-width: 350px;">
+                        <i class="fab fa-whatsapp" style="margin-right: 10px; font-size: 1.5rem;"></i> Chamar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">GUSTAVO<span class="text-accent">.</span>FIT</div>
+                    <p class="footer-desc">Excelência em biomecânica e resultados estéticos. Transformando a engenharia do corpo humano através de método, disciplina e ciência.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-spotify"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#hero">Início</a></li>
+                        <li><a href="#about">Metodologia</a></li>
+                        <li><a href="#services">Serviços</a></li>
+                        <li><a href="#results">Estudos de Caso</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Termos de Serviço</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Gustavo Almeida Personal Trainer. Todos os direitos reservados. Projetado para Alta Performance.</p>
+                
+                <!-- Assinatura da Agência -->
+                <div class="agency-credit">
+                    <span>Desenvolvido por</span>
+                    <!-- Insira o caminho ou link da sua logo PNG no src abaixo -->
+                    <img src="imagem/logo.png" alt="Logo" class="agency-logo" style="min-width: 24px;"> 
+                    <span class="agency-name">COLD CREATIVE STUDIO</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox">
+        <div class="lightbox-content">
+            <i class="fas fa-times lightbox-close" id="lightbox-close"></i>
+            <img src="" alt="Imagem Ampliada" class="lightbox-img" id="lightbox-img">
+        </div>
+    </div>
+
+    <!-- JavaScript (Vanilla) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* --- 1. Typing Effect in Hero --- */
+            const typedTextSpan = document.getElementById("typed-text");
+            // Substituição de "Físico." por "Estrutura." para manter a concordância com "sua melhor"
+            const textArray = ["Versão.", "Estrutura.", "Mentalidade.", "Performance."];
+            const typingDelay = 100;
+            const erasingDelay = 50;
+            const newTextDelay = 2000;
+            let textArrayIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex++;
+                    if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                    setTimeout(type, typingDelay + 1100);
+                }
+            }
+            // Start typing effect
+            setTimeout(type, 1000);
+
+            /* --- 2. Navbar Scroll Effect & Mobile Menu --- */
+            const header = document.getElementById('header');
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navMenu = document.getElementById('nav-menu');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = mobileToggle.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.nav-links a, .btn').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    mobileToggle.querySelector('i').classList.remove('fa-times');
+                    mobileToggle.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            /* --- 3. Scroll Reveal Animations (Intersection Observer) --- */
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Run once
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            /* --- 4. 3D Tilt Effect on Services Cards --- */
+            const tiltCards = document.querySelectorAll('.tilt-card');
+            
+            tiltCards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    // Only apply on desktop
+                    if (window.innerWidth <= 768) return;
+                    
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -10; // Max 10 deg
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+
+            /* --- 5. Carousel Drag to Scroll --- */
+            const slider = document.getElementById('gallery-carousel');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.style.cursor = 'grabbing';
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2; // Scroll-fast
+                slider.scrollLeft = scrollLeft - walk;
+            });
+
+            /* --- 6. Lightbox Integration --- */
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+
+            galleryItems.forEach(img => {
+                img.addEventListener('click', function(e) {
+                    // Prevent opening if user is just dragging the carousel
+                    if(isDown) return; 
+                    
+                    const src = this.getAttribute('src');
+                    // Get high-res version if Unsplash by changing width param
+                    const highResSrc = src.replace('&w=2069', '&w=1920').replace('&w=2070', '&w=1920');
+                    lightboxImg.src = highResSrc;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                setTimeout(() => { lightboxImg.src = ''; }, 400); // clear src after transition
+                document.body.style.overflow = 'auto';
+            }
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === this) closeLightbox(); // Close if clicked outside image
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+            });
+
+        });
+    </script>
+</body>
+</html>
